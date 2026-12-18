@@ -1,0 +1,17 @@
+OpenWrt Argon Liquid Glass
+Licensed under the Apache License, Version 2.0
+
+This theme enhancement package is designed to work on top of:
+
+- luci-theme-argon
+  Copyright 2020 Jerrykuku <jerrykuku@qq.com>
+  https://github.com/jerrykuku/luci-theme-argon
+  Licensed under the Apache License, Version 2.0
+
+- luci-theme-material
+  Copyright 2015 Lutty Yang <lutty@wcan.in>
+  Licensed under the Apache License, Version 2.0
+
+OpenWrt is a trademark of Software in the Public Interest, Inc. (SPI).
+This project is an independent community visual theme enhancement and is not
+officially affiliated with or endorsed by the OpenWrt project.

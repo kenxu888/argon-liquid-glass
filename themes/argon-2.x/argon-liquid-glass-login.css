@@ -1,0 +1,357 @@
+/* ==========================================================================
+ * OpenWrt Argon Liquid Glass — iOS 26 Login Theme (Argon 2.x, login-only)
+ * ========================================================================== */
+
+html,
+body {
+  background-color: #000000;
+}
+
+html body .login-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: auto;
+  background-color: #000000;
+  color: #f8f5ec;
+}
+
+html body .login-page .main-bg {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+}
+
+/* Floating Rounded iOS 26 Liquid Glass Card */
+html body .login-page .login-container {
+  position: relative !important;
+  z-index: 10;
+  display: flex !important;
+  flex-direction: column !important;
+  width: 24.5rem !important;
+  max-width: calc(100vw - 2rem) !important;
+  height: auto !important;
+  min-height: calc(100vh - 4rem) !important;
+  min-height: calc(100dvh - 4rem) !important;
+  margin: 2rem 0 2rem 4.2% !important;
+  border-radius: 32px !important;
+  overflow: hidden !important;
+
+  /* Crystal-clear dark-adaptive Liquid Glass body (no opaque grey or dark.css blackout!) */
+  background: linear-gradient(
+    158deg,
+    rgba(255, 252, 242, 0.125) 0%,
+    rgba(242, 224, 182, 0.048) 34%,
+    rgba(255, 255, 255, 0.022) 64%,
+    rgba(236, 190, 96, 0.095) 100%
+  ) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(215%) contrast(1.06) brightness(1.07) !important;
+  backdrop-filter: blur(28px) saturate(215%) contrast(1.06) brightness(1.07) !important;
+
+  /* Liquid Glass Fresnel bevel + warm 24K gold sand caustic bounce along bottom */
+  border: 1px solid rgba(255, 245, 218, 0.20) !important;
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 252, 240, 0.56),
+    inset 1.5px 0 2px rgba(255, 240, 200, 0.22),
+    inset 0 -1.5px 2px rgba(242, 194, 96, 0.34),
+    inset -1px 0 1.5px rgba(255, 245, 215, 0.10),
+    inset 0 0 42px rgba(255, 248, 228, 0.032),
+    0 30px 76px rgba(0, 0, 0, 0.72),
+    0 6px 24px rgba(0, 0, 0, 0.42) !important;
+}
+
+/* Curved liquid meniscus top-left light sheen + bottom golden ambient bounce */
+html body .login-page .login-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(120% 42% at 18% 0%, rgba(255, 252, 242, 0.22) 0%, rgba(255, 248, 228, 0.04) 45%, rgba(255, 255, 255, 0) 75%),
+    radial-gradient(95% 34% at 72% 100%, rgba(244, 196, 98, 0.18) 0%, rgba(244, 196, 98, 0) 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Iridescent Champagne-to-24K-Gold Liquid Glass refractive hairline border ring */
+html body .login-page .login-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 250, 236, 0.58) 0%,
+    rgba(242, 216, 152, 0.24) 30%,
+    rgba(255, 255, 255, 0.05) 56%,
+    rgba(242, 194, 96, 0.46) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Override Argon 2.4.3 absolute .login-form + dark.css blackout background! */
+html body .login-page .login-container .login-form {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  z-index: 1;
+  display: flex !important;
+  flex: 1 0 auto !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Brand Header: Luxury Champagne-Gold Metallic Title + Liquid Glass OpenWrt Icon */
+html body .login-page .login-container .login-form .brand {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 1rem !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 2.75rem 2.5rem 0 !important;
+  box-sizing: border-box !important;
+  color: #fdf8eb !important;
+  text-decoration: none !important;
+}
+
+html body .login-page .login-container .login-form .brand .icon {
+  width: 3rem !important;
+  height: 3rem !important;
+  margin: 0 !important;
+  border-radius: 12px !important;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.48));
+}
+
+html body .login-page .login-container .login-form .brand .brand-text {
+  margin: 0 !important;
+  font-size: 1.32rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+  background: linear-gradient(100deg, #fff9e8 0%, #f5da94 52%, #dfa238 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.35));
+}
+
+/* Form Layout centered comfortably inside the Liquid Glass panel */
+html body .login-page .login-container .login-form .form-login {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1.35rem !important;
+  width: 100% !important;
+  margin: auto 0 !important;
+  padding: 2rem 2.5rem !important;
+  box-sizing: border-box !important;
+}
+
+html body .login-page .login-container .login-form .form-login .input-container {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1rem !important;
+}
+
+/* Recessed iOS Liquid Glass Pill Inputs (overrides Argon 2.4.3 cascade.css & dark.css!) */
+html body .login-page .login-container .login-form .form-login .input-group {
+  position: relative !important;
+  margin: 0 !important;
+  border-radius: 16px !important;
+}
+
+html body .login-page .login-container .login-form .form-login .input-group::before {
+  top: 50% !important;
+  left: 1rem !important;
+  transform: translateY(-50%) !important;
+  font-size: 1.25rem !important;
+  color: rgba(246, 232, 198, 0.80) !important;
+  transition: color 0.2s ease;
+  z-index: 3 !important;
+}
+
+html body .login-page .login-container .login-form .form-login .input-group:focus-within::before {
+  color: #f4cf7a !important;
+}
+
+html body .login-page .login-container .login-form .form-login .input-group input,
+html body .login-page .login-container .login-form .form-login .input-group .cbi-input-password {
+  display: block !important;
+  width: 100% !important;
+  height: 52px !important;
+  margin: 0 !important;
+  padding: 0.75rem 1rem 0.75rem 3.1rem !important;
+  box-sizing: border-box !important;
+  border-radius: 16px !important;
+  font-size: 0.98rem !important;
+  line-height: 1.5 !important;
+  color: #fdf9f0 !important;
+  caret-color: #f2cc76 !important;
+  background: rgba(255, 250, 238, 0.068) !important;
+  background-color: rgba(255, 250, 238, 0.068) !important;
+  border: 1px solid rgba(255, 244, 214, 0.17) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 250, 236, 0.22),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.28),
+    0 4px 16px rgba(0, 0, 0, 0.18) !important;
+  outline: none !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+html body .login-page .login-container .login-form .form-login .input-group input:hover {
+  background: rgba(255, 250, 238, 0.098) !important;
+  border-color: rgba(255, 244, 214, 0.28) !important;
+}
+
+html body .login-page .login-container .login-form .form-login .input-group input:focus {
+  background: rgba(255, 250, 238, 0.118) !important;
+  border-color: rgba(242, 200, 112, 0.68) !important;
+  box-shadow:
+    0 0 0 3.5px rgba(238, 192, 96, 0.15),
+    inset 0 1px 1px rgba(255, 252, 242, 0.45),
+    0 8px 24px rgba(0, 0, 0, 0.26) !important;
+}
+
+html body .login-page .login-container .login-form .form-login .input-group input::placeholder {
+  color: rgba(238, 224, 192, 0.46) !important;
+  opacity: 1 !important;
+}
+
+/* Prevent Chrome opaque white/yellow autofill box */
+html body .login-page .login-container .login-form .form-login .input-group input:-webkit-autofill,
+html body .login-page .login-container .login-form .form-login .input-group input:-webkit-autofill:hover,
+html body .login-page .login-container .login-form .form-login .input-group input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #fdf9f0 !important;
+  -webkit-box-shadow: 0 0 0 1000px rgba(22, 20, 16, 0.74) inset, inset 0 1px 1px rgba(255, 250, 236, 0.22) !important;
+  transition: background-color 99999s ease-in-out 0s;
+}
+
+/* Hide legacy underline animation */
+html body .login-page .login-container .login-form .form-login .input-group .border {
+  display: none !important;
+}
+
+/* Liquid Glass 24K Champagne-Gold Login Button */
+html body .login-page .login-container .login-form .form-login .cbi-button-apply {
+  width: 100% !important;
+  min-height: 52px !important;
+  margin: 0.25rem 0 0 !important;
+  padding: 0.75rem 1rem !important;
+  border-radius: 16px !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.22rem !important;
+  color: #fffdf8 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.38);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 240, 198, 0.28) 0%,
+    rgba(238, 192, 98, 0.46) 52%,
+    rgba(198, 134, 38, 0.56) 100%
+  ) !important;
+  border: 1px solid rgba(255, 238, 192, 0.40) !important;
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 252, 240, 0.65),
+    inset 0 -1px 2px rgba(128, 78, 14, 0.40),
+    0 10px 28px rgba(0, 0, 0, 0.42),
+    0 0 22px rgba(238, 190, 90, 0.14) !important;
+  opacity: 1 !important;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
+}
+
+html body .login-page .login-container .login-form .form-login .cbi-button-apply:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 246, 214, 0.36) 0%,
+    rgba(246, 202, 108, 0.58) 52%,
+    rgba(214, 148, 46, 0.68) 100%
+  ) !important;
+  border-color: rgba(255, 244, 210, 0.60) !important;
+  box-shadow:
+    inset 0 1.5px 1.5px rgba(255, 252, 240, 0.80),
+    inset 0 -1px 2px rgba(140, 86, 16, 0.42),
+    0 14px 34px rgba(0, 0, 0, 0.48),
+    0 0 30px rgba(242, 196, 98, 0.25) !important;
+  transform: translateY(-1px);
+  opacity: 1 !important;
+}
+
+html body .login-page .login-container .login-form .form-login .cbi-button-apply:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Error Alert inside Liquid Glass */
+html body .login-page .login-container .login-form .form-login .errorbox {
+  padding: 0.75rem 1rem !important;
+  border-radius: 14px !important;
+  background: rgba(220, 72, 68, 0.18) !important;
+  border: 1px solid rgba(255, 132, 124, 0.38) !important;
+  color: #ffd9d6 !important;
+  font-size: 0.88rem !important;
+  backdrop-filter: blur(12px);
+}
+
+/* Whisper-quiet Translucent Footer inside Card Base */
+html body .login-page .login-container footer {
+  position: relative !important;
+  bottom: auto !important;
+  z-index: 1 !important;
+  display: flex !important;
+  justify-content: center !important;
+  width: 100% !important;
+  margin-top: auto !important;
+  padding: 1rem 2rem 1.75rem !important;
+  box-sizing: border-box !important;
+  color: rgba(235, 224, 198, 0.48) !important;
+  font-size: 0.72rem !important;
+  line-height: 1.55 !important;
+  text-align: center !important;
+}
+
+html body .login-page .login-container footer a {
+  color: inherit !important;
+  text-decoration: none !important;
+  transition: color 0.2s ease;
+}
+
+html body .login-page .login-container footer a:hover {
+  color: rgba(246, 212, 132, 0.92) !important;
+}
+
+/* Mobile Responsive Adaptation */
+@media screen and (max-width: 768px) {
+  html body .login-page .login-container {
+    width: calc(100vw - 2rem) !important;
+    min-height: calc(100dvh - 2rem) !important;
+    margin: 1rem auto !important;
+    border-radius: 26px !important;
+  }
+  html body .login-page .login-container .login-form .brand {
+    padding: 2rem 1.75rem 0 !important;
+  }
+  html body .login-page .login-container .login-form .form-login {
+    padding: 1.75rem !important;
+  }
+}

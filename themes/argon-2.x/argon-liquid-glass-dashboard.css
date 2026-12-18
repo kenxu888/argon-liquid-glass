@@ -1,0 +1,971 @@
+/* ==========================================================================
+ * OpenWrt Argon Liquid Glass — iOS 26 Dashboard Theme (Argon 2.x, non-login)
+ * Supports Light (Daylight Crystal Glass) & Dark (Obsidian 24K Gold Glass)
+ * Plus 3D Convex Liquid Glass Menu Hover Lens & 1-Click Mode Switcher
+ * ========================================================================== */
+
+:root {
+  --aglass-brand-icon: url("../img/openwrt-icon.svg");
+  --font-family-sans-serif: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "Google Sans", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+
+  /* Daylight iOS 26 Crystal Glass palette */
+  --aglass-bg-canvas:
+    radial-gradient(64% 56% at 10% 8%, rgba(122, 174, 255, 0.34) 0%, rgba(122, 174, 255, 0) 70%),
+    radial-gradient(54% 48% at 90% 10%, rgba(246, 206, 134, 0.30) 0%, rgba(246, 206, 134, 0) 68%),
+    radial-gradient(52% 52% at 24% 88%, rgba(122, 222, 232, 0.25) 0%, rgba(122, 222, 232, 0) 72%),
+    radial-gradient(58% 54% at 86% 86%, rgba(176, 158, 255, 0.26) 0%, rgba(176, 158, 255, 0) 70%),
+    linear-gradient(145deg, #edf2fb 0%, #f5f3f9 48%, #ebf3f8 100%);
+
+  --aglass-sidebar-bg: linear-gradient(
+    162deg,
+    rgba(255, 255, 255, 0.76) 0%,
+    rgba(255, 255, 255, 0.50) 52%,
+    rgba(246, 249, 255, 0.66) 100%
+  );
+  --aglass-card-bg: linear-gradient(
+    168deg,
+    rgba(255, 255, 255, 0.74) 0%,
+    rgba(255, 255, 255, 0.56) 100%
+  );
+  --aglass-panel-bg: rgba(255, 255, 255, 0.82);
+  --aglass-input-bg: rgba(255, 255, 255, 0.64);
+  --aglass-input-focus-bg: rgba(255, 255, 255, 0.90);
+  --aglass-border: rgba(255, 255, 255, 0.84);
+  --aglass-divider: rgba(118, 138, 178, 0.15);
+  --aglass-row-hover: rgba(255, 255, 255, 0.54);
+  --aglass-text-strong: #162038;
+  --aglass-text-body: #364564;
+  --aglass-text-muted: #5f6e8a;
+  --aglass-accent: #4c6ef5;
+
+  --aglass-specular-inset:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+    inset 1px 0 1px rgba(255, 255, 255, 0.66),
+    inset 0 -1px 2px rgba(118, 144, 192, 0.12);
+  --aglass-card-shadow:
+    var(--aglass-specular-inset),
+    0 12px 34px rgba(32, 52, 96, 0.08),
+    0 3px 10px rgba(32, 52, 96, 0.04);
+  --aglass-sidebar-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+    inset 1.5px 0 1.5px rgba(255, 255, 255, 0.72),
+    inset -1px 0 1px rgba(130, 152, 198, 0.14),
+    0 20px 46px rgba(28, 46, 90, 0.11),
+    0 4px 14px rgba(28, 46, 90, 0.05);
+
+  --aglass-pill-active-bg: linear-gradient(
+    135deg,
+    rgba(66, 132, 255, 0.90) 0%,
+    rgba(96, 114, 244, 0.86) 100%
+  );
+  --aglass-pill-active-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.58),
+    inset 0 -1px 2px rgba(34, 62, 168, 0.28),
+    0 8px 20px rgba(68, 114, 245, 0.28);
+
+  --aglass-pill-hover-bg:
+    radial-gradient(120% 70% at 22% 0%, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0) 62%),
+    linear-gradient(168deg, rgba(255, 255, 255, 0.94) 0%, rgba(244, 249, 255, 0.72) 48%, rgba(220, 234, 255, 0.60) 84%, rgba(244, 229, 198, 0.52) 100%);
+  --aglass-pill-hover-border: rgba(255, 255, 255, 0.98);
+  --aglass-pill-hover-shadow:
+    inset 0 2px 1.5px rgba(255, 255, 255, 1),
+    inset 1.5px 0 1.5px rgba(255, 255, 255, 0.86),
+    inset 0 -2.5px 4px rgba(96, 134, 218, 0.24),
+    inset -1px 0 2px rgba(96, 134, 218, 0.14),
+    0 0 0 1px rgba(88, 128, 232, 0.18),
+    0 11px 24px rgba(34, 68, 150, 0.19),
+    0 3px 8px rgba(34, 68, 150, 0.10);
+
+  --aglass-sub-active-bg:
+    radial-gradient(110% 65% at 25% 0%, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0) 65%),
+    linear-gradient(165deg, rgba(108, 152, 255, 0.22) 0%, rgba(86, 124, 248, 0.14) 100%);
+  --aglass-sub-active-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.88),
+    inset 0 -1.5px 3px rgba(72, 112, 226, 0.18),
+    0 0 0 1px rgba(86, 128, 242, 0.22),
+    0 5px 14px rgba(52, 92, 198, 0.12);
+  --aglass-sub-active-text: #2552e0;
+
+  --aglass-brand-gradient: linear-gradient(105deg, #1b2848 0%, #3a5ad8 55%, #b8862d 100%);
+  --aglass-progress-track: rgba(114, 136, 178, 0.18);
+  --aglass-progress-fill: linear-gradient(90deg, #4b8dff 0%, #6675ff 58%, #8566ff 100%);
+  --aglass-progress-glow: 0 2px 10px rgba(84, 124, 255, 0.34);
+  --aglass-progress-text: #162038;
+  --aglass-dropdown-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.92),
+    0 16px 42px rgba(24, 42, 82, 0.16),
+    0 4px 12px rgba(24, 42, 82, 0.08);
+}
+
+/* ---------- Dark Mode Tokens (Obsidian + 24K Champagne-Gold Liquid Glass) ---------- */
+:root[data-glass-mode="dark"] {
+  color-scheme: dark;
+  --primary: #d9a74a;
+  --dark-primary: #d9a74a;
+  --aglass-bg-canvas:
+    radial-gradient(58% 52% at 12% 10%, rgba(226, 176, 82, 0.20) 0%, rgba(226, 176, 82, 0) 68%),
+    radial-gradient(54% 48% at 88% 12%, rgba(86, 130, 245, 0.22) 0%, rgba(86, 130, 245, 0) 70%),
+    radial-gradient(52% 52% at 78% 90%, rgba(218, 162, 62, 0.22) 0%, rgba(218, 162, 62, 0) 72%),
+    radial-gradient(48% 48% at 18% 86%, rgba(88, 176, 212, 0.14) 0%, rgba(88, 176, 212, 0) 70%),
+    linear-gradient(150deg, #07090e 0%, #0d1018 52%, #0a0c12 100%);
+
+  --aglass-sidebar-bg: linear-gradient(
+    162deg,
+    rgba(255, 252, 242, 0.105) 0%,
+    rgba(28, 32, 44, 0.56) 46%,
+    rgba(226, 178, 86, 0.085) 100%
+  );
+  --aglass-card-bg: linear-gradient(
+    168deg,
+    rgba(255, 252, 242, 0.078) 0%,
+    rgba(22, 26, 36, 0.62) 100%
+  );
+  --aglass-panel-bg: rgba(24, 28, 38, 0.86);
+  --aglass-input-bg: rgba(255, 255, 255, 0.068);
+  --aglass-input-focus-bg: rgba(255, 255, 255, 0.11);
+  --aglass-border: rgba(255, 244, 216, 0.18);
+  --aglass-divider: rgba(255, 246, 224, 0.10);
+  --aglass-row-hover: rgba(255, 248, 228, 0.06);
+  --aglass-text-strong: #f6f3ea;
+  --aglass-text-body: #d6d2c8;
+  --aglass-text-muted: #9fa4b4;
+  --aglass-accent: #f0cf84;
+
+  --aglass-specular-inset:
+    inset 0 1.5px 1px rgba(255, 250, 236, 0.28),
+    inset 1px 0 1px rgba(255, 244, 218, 0.12),
+    inset 0 -1px 2px rgba(232, 186, 94, 0.14);
+  --aglass-card-shadow:
+    var(--aglass-specular-inset),
+    0 18px 44px rgba(0, 0, 0, 0.46),
+    0 4px 12px rgba(0, 0, 0, 0.28);
+  --aglass-sidebar-shadow:
+    inset 0 1.5px 1px rgba(255, 250, 236, 0.34),
+    inset 1px 0 1.5px rgba(255, 244, 214, 0.16),
+    inset 0 -1.5px 2px rgba(236, 188, 92, 0.20),
+    0 24px 56px rgba(0, 0, 0, 0.58);
+
+  --aglass-pill-active-bg: linear-gradient(
+    135deg,
+    rgba(246, 216, 146, 0.30) 0%,
+    rgba(216, 162, 62, 0.48) 100%
+  );
+  --aglass-pill-active-shadow:
+    inset 0 1.5px 1px rgba(255, 250, 232, 0.54),
+    inset 0 -1px 2px rgba(120, 74, 14, 0.36),
+    0 8px 22px rgba(0, 0, 0, 0.38),
+    0 0 18px rgba(234, 188, 94, 0.16);
+
+  --aglass-pill-hover-bg:
+    radial-gradient(120% 70% at 22% 0%, rgba(255, 252, 240, 0.34) 0%, rgba(255, 252, 240, 0) 62%),
+    linear-gradient(168deg, rgba(255, 250, 236, 0.24) 0%, rgba(255, 244, 214, 0.10) 48%, rgba(230, 182, 86, 0.20) 100%);
+  --aglass-pill-hover-border: rgba(255, 246, 218, 0.46);
+  --aglass-pill-hover-shadow:
+    inset 0 2px 1.5px rgba(255, 252, 240, 0.62),
+    inset 1.5px 0 1.5px rgba(255, 244, 214, 0.30),
+    inset 0 -2.5px 4px rgba(226, 174, 72, 0.30),
+    0 0 0 1px rgba(242, 200, 112, 0.22),
+    0 12px 28px rgba(0, 0, 0, 0.54),
+    0 0 20px rgba(236, 192, 98, 0.18);
+
+  --aglass-sub-active-bg:
+    radial-gradient(110% 65% at 25% 0%, rgba(255, 250, 232, 0.20) 0%, rgba(255, 250, 232, 0) 65%),
+    linear-gradient(165deg, rgba(242, 202, 116, 0.24) 0%, rgba(212, 158, 58, 0.16) 100%);
+  --aglass-sub-active-shadow:
+    inset 0 1.5px 1px rgba(255, 250, 232, 0.46),
+    inset 0 -1.5px 3px rgba(145, 92, 16, 0.28),
+    0 0 0 1px rgba(242, 200, 112, 0.26),
+    0 6px 16px rgba(0, 0, 0, 0.38);
+  --aglass-sub-active-text: #fae0a2;
+
+  --aglass-brand-gradient: linear-gradient(100deg, #fff9e8 0%, #f5da94 52%, #dfa238 100%);
+  --aglass-progress-track: rgba(255, 248, 230, 0.11);
+  --aglass-progress-fill: linear-gradient(90deg, #c48e32 0%, #e4b962 55%, #fae2a4 100%);
+  --aglass-progress-glow: 0 0 12px rgba(236, 192, 98, 0.34);
+  --aglass-progress-text: #ffffff;
+  --aglass-dropdown-shadow:
+    inset 0 1px 1px rgba(255, 250, 235, 0.24),
+    0 20px 48px rgba(0, 0, 0, 0.64);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-glass-mode="light"]):not([data-glass-mode="dark"]) {
+    color-scheme: dark;
+    --primary: #d9a74a;
+    --dark-primary: #d9a74a;
+    --aglass-bg-canvas:
+      radial-gradient(58% 52% at 12% 10%, rgba(226, 176, 82, 0.20) 0%, rgba(226, 176, 82, 0) 68%),
+      radial-gradient(54% 48% at 88% 12%, rgba(86, 130, 245, 0.22) 0%, rgba(86, 130, 245, 0) 70%),
+      radial-gradient(52% 52% at 78% 90%, rgba(218, 162, 62, 0.22) 0%, rgba(218, 162, 62, 0) 72%),
+      radial-gradient(48% 48% at 18% 86%, rgba(88, 176, 212, 0.14) 0%, rgba(88, 176, 212, 0) 70%),
+      linear-gradient(150deg, #07090e 0%, #0d1018 52%, #0a0c12 100%);
+
+    --aglass-sidebar-bg: linear-gradient(
+      162deg,
+      rgba(255, 252, 242, 0.105) 0%,
+      rgba(28, 32, 44, 0.56) 46%,
+      rgba(226, 178, 86, 0.085) 100%
+    );
+    --aglass-card-bg: linear-gradient(
+      168deg,
+      rgba(255, 252, 242, 0.078) 0%,
+      rgba(22, 26, 36, 0.62) 100%
+    );
+    --aglass-panel-bg: rgba(24, 28, 38, 0.86);
+    --aglass-input-bg: rgba(255, 255, 255, 0.068);
+    --aglass-input-focus-bg: rgba(255, 255, 255, 0.11);
+    --aglass-border: rgba(255, 244, 216, 0.18);
+    --aglass-divider: rgba(255, 246, 224, 0.10);
+    --aglass-row-hover: rgba(255, 248, 228, 0.06);
+    --aglass-text-strong: #f6f3ea;
+    --aglass-text-body: #d6d2c8;
+    --aglass-text-muted: #9fa4b4;
+    --aglass-accent: #f0cf84;
+
+    --aglass-specular-inset:
+      inset 0 1.5px 1px rgba(255, 250, 236, 0.28),
+      inset 1px 0 1px rgba(255, 244, 218, 0.12),
+      inset 0 -1px 2px rgba(232, 186, 94, 0.14);
+    --aglass-card-shadow:
+      var(--aglass-specular-inset),
+      0 18px 44px rgba(0, 0, 0, 0.46),
+      0 4px 12px rgba(0, 0, 0, 0.28);
+    --aglass-sidebar-shadow:
+      inset 0 1.5px 1px rgba(255, 250, 236, 0.34),
+      inset 1px 0 1.5px rgba(255, 244, 214, 0.16),
+      inset 0 -1.5px 2px rgba(236, 188, 92, 0.20),
+      0 24px 56px rgba(0, 0, 0, 0.58);
+
+    --aglass-pill-active-bg: linear-gradient(
+      135deg,
+      rgba(246, 216, 146, 0.30) 0%,
+      rgba(216, 162, 62, 0.48) 100%
+    );
+    --aglass-pill-active-shadow:
+      inset 0 1.5px 1px rgba(255, 250, 232, 0.54),
+      inset 0 -1px 2px rgba(120, 74, 14, 0.36),
+      0 8px 22px rgba(0, 0, 0, 0.38),
+      0 0 18px rgba(234, 188, 94, 0.16);
+
+    --aglass-pill-hover-bg:
+      radial-gradient(120% 70% at 22% 0%, rgba(255, 252, 240, 0.34) 0%, rgba(255, 252, 240, 0) 62%),
+      linear-gradient(168deg, rgba(255, 250, 236, 0.24) 0%, rgba(255, 244, 214, 0.10) 48%, rgba(230, 182, 86, 0.20) 100%);
+    --aglass-pill-hover-border: rgba(255, 246, 218, 0.46);
+    --aglass-pill-hover-shadow:
+      inset 0 2px 1.5px rgba(255, 252, 240, 0.62),
+      inset 1.5px 0 1.5px rgba(255, 244, 214, 0.30),
+      inset 0 -2.5px 4px rgba(226, 174, 72, 0.30),
+      0 0 0 1px rgba(242, 200, 112, 0.22),
+      0 12px 28px rgba(0, 0, 0, 0.54),
+      0 0 20px rgba(236, 192, 98, 0.18);
+
+    --aglass-sub-active-bg:
+      radial-gradient(110% 65% at 25% 0%, rgba(255, 250, 232, 0.20) 0%, rgba(255, 250, 232, 0) 65%),
+      linear-gradient(165deg, rgba(242, 202, 116, 0.24) 0%, rgba(212, 158, 58, 0.16) 100%);
+    --aglass-sub-active-shadow:
+      inset 0 1.5px 1px rgba(255, 250, 232, 0.46),
+      inset 0 -1.5px 3px rgba(145, 92, 16, 0.28),
+      0 0 0 1px rgba(242, 200, 112, 0.26),
+      0 6px 16px rgba(0, 0, 0, 0.38);
+    --aglass-sub-active-text: #fae0a2;
+
+    --aglass-brand-gradient: linear-gradient(100deg, #fff9e8 0%, #f5da94 52%, #dfa238 100%);
+    --aglass-progress-track: rgba(255, 248, 230, 0.11);
+    --aglass-progress-fill: linear-gradient(90deg, #c48e32 0%, #e4b962 55%, #fae2a4 100%);
+    --aglass-progress-glow: 0 0 12px rgba(236, 192, 98, 0.34);
+    --aglass-progress-text: #ffffff;
+    --aglass-dropdown-shadow:
+      inset 0 1px 1px rgba(255, 250, 235, 0.24),
+      0 20px 48px rgba(0, 0, 0, 0.64);
+  }
+}
+
+/* ---------- Spatial Luminous Mesh Backdrop ---------- */
+html,
+body {
+  background: var(--aglass-bg-canvas) !important;
+  background-attachment: fixed !important;
+  color: var(--aglass-text-body) !important;
+  font-family: var(--font-family-sans-serif) !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html body .main,
+html body .main-right {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* ---------- Floating iOS 26 Liquid Glass Sidebar ---------- */
+html body .main-left {
+  position: relative;
+  width: 15.6rem;
+  height: calc(100% - 28px) !important;
+  margin: 14px 0 14px 14px;
+  border-radius: 26px !important;
+  background: var(--aglass-sidebar-bg) !important;
+  background-color: transparent !important;
+  -webkit-backdrop-filter: blur(32px) saturate(220%) contrast(1.03);
+  backdrop-filter: blur(32px) saturate(220%) contrast(1.03);
+  border: 1px solid var(--aglass-border) !important;
+  box-shadow: var(--aglass-sidebar-shadow) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+
+html body .main-left::-webkit-scrollbar {
+  width: 4px;
+}
+html body .main-left::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+html body .main-left::-webkit-scrollbar-thumb {
+  background: rgba(130, 148, 182, 0.28);
+  border-radius: 999px;
+}
+
+/* Sidebar Brand Header with 24K Gold Obsidian Squircle Icon */
+html body .main-left .sidenav-header {
+  padding: 1.35rem 1.1rem 1rem !important;
+  border-bottom: 1px solid var(--aglass-divider);
+  margin-bottom: 0.35rem;
+}
+
+html body .main-left .sidenav-header .brand {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 0.68rem;
+  margin: 0 auto !important;
+  font-family: var(--font-family-sans-serif) !important;
+  font-size: 1.24rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em;
+  background: var(--aglass-brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+
+html body .main-left .sidenav-header .brand::before {
+  content: "";
+  display: inline-block;
+  flex-shrink: 0;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 10px;
+  background:
+    var(--aglass-brand-icon) center / 100% 100% no-repeat,
+    linear-gradient(145deg, #20232e 0%, #0d0f14 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 248, 224, 0.38),
+    0 5px 14px rgba(18, 28, 56, 0.24);
+}
+
+/* ---------- Top-Level Menu Pills & 3D Liquid Glass Hover Lens ---------- */
+html body .main-left .nav {
+  margin-top: 0.35rem;
+  padding: 0 0.55rem 1.25rem;
+}
+
+html body .main-left .nav > li {
+  margin-bottom: 0.24rem;
+}
+
+html body .main-left .nav > li > a:first-child {
+  position: relative;
+  margin: 0.16rem 0.18rem !important;
+  padding: 0.7rem 2.1rem 0.7rem 2.7rem !important;
+  font-size: 0.94rem !important;
+  font-weight: 500;
+  color: var(--aglass-text-strong) !important;
+  border-radius: 16px !important;
+  border: 1px solid transparent;
+  background: transparent !important;
+  transition:
+    background 0.24s cubic-bezier(0.22, 1.25, 0.36, 1),
+    border-color 0.22s ease,
+    box-shadow 0.24s cubic-bezier(0.22, 1.25, 0.36, 1),
+    color 0.18s ease,
+    transform 0.24s cubic-bezier(0.22, 1.25, 0.36, 1) !important;
+}
+
+html body .main-left .nav > li > a:first-child::before {
+  left: 0.92rem !important;
+}
+
+@media (hover: hover) {
+  html body .main-left .nav > li > a:first-child:hover {
+    z-index: 4;
+    background: var(--aglass-pill-hover-bg) !important;
+    color: var(--aglass-text-strong) !important;
+    font-weight: 600;
+    border-color: var(--aglass-pill-hover-border) !important;
+    box-shadow: var(--aglass-pill-hover-shadow) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(230%) brightness(1.04);
+    backdrop-filter: blur(18px) saturate(230%) brightness(1.04);
+    transform: translateY(-1.5px) scale(1.022);
+  }
+  html body .main-left .nav > li > a:first-child:active {
+    transform: translateY(0) scale(0.985);
+  }
+  /* Preserve vivid Argon 2.4.3 icomoon colors on bright glass hover (override cascade.css white !important) */
+  html body .main-left .nav > li > a:first-child:hover::before {
+    color: var(--aglass-accent) !important;
+  }
+  html body .main-left .nav li .menu[data-title="Status"]:hover::before { color: var(--aglass-accent) !important; }
+  html body .main-left .nav li .menu[data-title="System"]:hover::before { color: #fb6340 !important; }
+  html body .main-left .nav li .menu[data-title="Services"]:hover::before { color: #11cdef !important; }
+  html body .main-left .nav li .menu[data-title="NAS"]:hover::before { color: #f3a4b5 !important; }
+  html body .main-left .nav li .menu[data-title="VPN"]:hover::before,
+  html body .main-left .nav li .menu[data-title="Network"]:hover::before,
+  html body .main-left .nav li .menu[data-title="Statistics"]:hover::before { color: #8965e0 !important; }
+  html body .main-left .nav li .menu[data-title="Bandwidth_Monitor"]:hover::before { color: #2dce89 !important; }
+  html body .main-left .nav li .menu[data-title="Docker"]:hover::before { color: #6699ff !important; }
+  html body .main-left .nav > li > a:first-child:hover::after {
+    color: var(--aglass-text-strong) !important;
+  }
+}
+
+/* Active Top-Level Floating Liquid Glass Pill */
+html body .main-left .nav > li > a:first-child.active,
+html body .main-left .nav > li > a:first-child.active:hover {
+  z-index: 3;
+  background: var(--aglass-pill-active-bg) !important;
+  color: #ffffff !important;
+  font-weight: 600;
+  border-color: rgba(255, 255, 255, 0.46) !important;
+  box-shadow: var(--aglass-pill-active-shadow) !important;
+  transform: translateY(-1px) scale(1.01);
+}
+
+html body .main-left .nav > li > a:first-child.active::before,
+html body .main-left .nav > li > a:first-child.active:hover::before,
+html body .main-left .nav li .menu.active::before,
+html body .main-left .nav li .menu.active:hover::before,
+html body .main-left .nav > li > a:first-child.active::after,
+html body .main-left .nav > li > a:first-child.active:hover::after {
+  color: #ffffff !important;
+}
+
+/* ---------- Submenu — 3D iOS 26 Floating Liquid Glass Lens Pills ---------- */
+html body .main-left .nav li.slide .slide-menu {
+  margin: 0.3rem 0.25rem 0.55rem 1.35rem !important;
+  padding: 0.25rem 0.35rem 0.3rem 0.65rem !important;
+  border-left: 1.5px solid var(--aglass-divider);
+}
+
+html body .main-left .nav li.slide .slide-menu.active {
+  overflow: visible !important;
+}
+
+html body .main-left .nav li.slide .slide-menu li {
+  position: relative;
+  margin: 0.2rem 0 !important;
+  border-radius: 13px !important;
+  overflow: visible !important;
+  background: none !important;
+}
+
+html body .main-left .nav li.slide .slide-menu li::after,
+html body .main-left .nav li.slide .slide-menu .active::after,
+html body .main-left .nav li.slide .slide-menu .active a::after {
+  display: none !important;
+  content: none !important;
+}
+
+html body .main-left .nav li.slide .slide-menu li a {
+  position: relative;
+  padding: 0.5rem 0.85rem !important;
+  font-size: 0.885rem;
+  border-radius: 13px !important;
+  border: 1px solid transparent;
+  color: var(--aglass-text-body) !important;
+  background: transparent !important;
+  transition:
+    background 0.22s cubic-bezier(0.22, 1.25, 0.36, 1),
+    border-color 0.2s ease,
+    box-shadow 0.24s cubic-bezier(0.22, 1.25, 0.36, 1),
+    color 0.16s ease,
+    transform 0.22s cubic-bezier(0.22, 1.25, 0.36, 1) !important;
+}
+
+html body .main-left .nav li.slide .slide-menu .active a {
+  background: var(--aglass-sub-active-bg) !important;
+  color: var(--aglass-sub-active-text) !important;
+  font-weight: 600;
+  border-color: var(--aglass-border) !important;
+  box-shadow: var(--aglass-sub-active-shadow) !important;
+}
+
+@media (hover: hover) {
+  html body .main-left .nav li.slide .slide-menu li:hover {
+    z-index: 5;
+  }
+  html body .main-left .nav li.slide .slide-menu li:hover a {
+    background: var(--aglass-pill-hover-bg) !important;
+    color: var(--aglass-text-strong) !important;
+    font-weight: 600;
+    border-color: var(--aglass-pill-hover-border) !important;
+    box-shadow: var(--aglass-pill-hover-shadow) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(235%) brightness(1.04);
+    backdrop-filter: blur(18px) saturate(235%) brightness(1.04);
+    transform: translateY(-2px) translateX(2px) scale(1.03);
+  }
+  html body .main-left .nav li.slide .slide-menu li:active a {
+    transform: translateY(0) translateX(1px) scale(0.985);
+  }
+  html body .main-left .nav li.slide .slide-menu .active:hover a {
+    color: var(--aglass-sub-active-text) !important;
+  }
+}
+
+/* ---------- Floating Transparent Glass Top Bar (Replaces solid blue/dark header!) ---------- */
+html body header,
+html body header.bg-primary {
+  position: relative;
+  z-index: 120;
+  background: transparent !important;
+  background-color: transparent !important;
+  color: var(--aglass-text-strong) !important;
+  box-shadow: none !important;
+}
+
+html body header::after {
+  display: none !important;
+  content: none !important;
+}
+
+html body header .fill {
+  padding: 0.9rem 0 0.55rem !important;
+}
+
+html body header .fill .container {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+html body header .fill .container .flex1 .showSide,
+html body header .fill .container .flex1 .brand {
+  color: var(--aglass-text-strong) !important;
+  font-family: var(--font-family-sans-serif) !important;
+  font-weight: 700;
+}
+
+html body header .fill .status {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+html body header .fill .status span {
+  padding: 0.36rem 0.92rem !important;
+  border-radius: 999px !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+  -webkit-backdrop-filter: blur(20px) saturate(200%);
+  backdrop-filter: blur(20px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.52),
+    0 6px 18px rgba(20, 40, 80, 0.14) !important;
+  transition: transform 0.16s ease, box-shadow 0.2s ease;
+}
+
+html body header .fill .status span:hover {
+  transform: translateY(-1px);
+}
+
+html body header .fill .status span[data-style="active"] {
+  background: linear-gradient(135deg, rgba(45, 206, 137, 0.88), rgba(28, 178, 122, 0.86)) !important;
+  color: #ffffff !important;
+}
+
+html body header .fill .status span[data-style="inactive"] {
+  background: var(--aglass-panel-bg) !important;
+  color: var(--aglass-text-strong) !important;
+  border-color: var(--aglass-border) !important;
+}
+
+/* Floating Circular Liquid Glass Light/Dark Switcher Button */
+#glass-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.15rem;
+  height: 2.15rem;
+  margin-left: 0.45rem;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--aglass-border);
+  background: var(--aglass-panel-bg);
+  -webkit-backdrop-filter: blur(22px) saturate(210%);
+  backdrop-filter: blur(22px) saturate(210%);
+  color: var(--aglass-text-strong);
+  box-shadow:
+    var(--aglass-specular-inset),
+    0 6px 18px rgba(24, 42, 84, 0.12);
+  cursor: pointer;
+  font-size: 0.98rem;
+  line-height: 1;
+  transition: transform 0.18s cubic-bezier(0.22, 1.25, 0.36, 1), box-shadow 0.2s ease;
+}
+
+#glass-mode-btn:hover {
+  transform: translateY(-1.5px) scale(1.07);
+  box-shadow: var(--aglass-pill-hover-shadow);
+}
+
+#glass-mode-btn:active {
+  transform: scale(0.95);
+}
+
+/* ---------- Floating Liquid Glass Page Header (h2) & Section Cards ---------- */
+html body #maincontent > .container > h2,
+html body #view > h2,
+html body .cbi-map > h2,
+html body h2 {
+  background: var(--aglass-card-bg) !important;
+  background-color: transparent !important;
+  -webkit-backdrop-filter: blur(26px) saturate(200%);
+  backdrop-filter: blur(26px) saturate(200%);
+  border: 1px solid var(--aglass-border) !important;
+  border-radius: 22px !important;
+  box-shadow: var(--aglass-card-shadow) !important;
+  padding: 1rem 1.45rem !important;
+  font-size: 1.22rem !important;
+  font-weight: 700 !important;
+  color: var(--aglass-text-strong) !important;
+}
+
+html body .cbi-section,
+html body .cbi-section-error,
+html body #iptables,
+html body .Firewall form,
+html body #cbi-network > .cbi-section-node,
+html body #cbi-wireless > .cbi-section-node,
+html body #cbi-wireless > #wifi_assoclist_table,
+html body [data-tab-title] {
+  background: var(--aglass-card-bg) !important;
+  background-color: transparent !important;
+  -webkit-backdrop-filter: blur(26px) saturate(195%);
+  backdrop-filter: blur(26px) saturate(195%);
+  border: 1px solid var(--aglass-border) !important;
+  border-radius: 22px !important;
+  box-shadow: var(--aglass-card-shadow) !important;
+  color: var(--aglass-text-body) !important;
+}
+
+/* Prevent double-stacking glass on nested sections or inside modals */
+html body .cbi-modal .cbi-section,
+html body .modal .cbi-section,
+html body .cbi-section .cbi-section,
+html body .cbi-section > .cbi-section,
+html body fieldset > fieldset {
+  background: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html body .cbi-section > h3:first-child,
+html body .panel-title,
+html body h3 {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-bottom: 1px solid var(--aglass-divider) !important;
+  color: var(--aglass-text-strong) !important;
+  font-weight: 700 !important;
+}
+
+/* Tables inside Glass Cards */
+html body .table,
+html body .table .tr,
+html body .table .td,
+html body .table .th {
+  background-color: transparent !important;
+  border-color: var(--aglass-divider) !important;
+  color: var(--aglass-text-body) !important;
+}
+
+html body .table .tr:not(.table-titles):not(.cbi-section-table-titles):hover {
+  background-color: var(--aglass-row-hover) !important;
+}
+
+html body .cbi-value-title,
+html body label,
+html body th,
+html body .th {
+  color: var(--aglass-text-strong) !important;
+}
+
+html body a {
+  color: var(--aglass-accent);
+}
+
+html body .ifacebox {
+  background: var(--aglass-input-bg) !important;
+  border: 1px solid var(--aglass-border) !important;
+  border-radius: 14px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+  overflow: hidden;
+}
+
+html body .ifacebox-head {
+  background: var(--aglass-sub-active-bg) !important;
+  color: var(--aglass-text-strong) !important;
+  border-bottom: 1px solid var(--aglass-divider) !important;
+}
+
+html body .ifacebox-body,
+html body .cbi-value-description,
+html body .cbi-section-descr,
+html body .cbi-map-descr {
+  color: var(--aglass-text-muted) !important;
+}
+
+html body code,
+html body pre {
+  background: var(--aglass-input-bg) !important;
+  color: var(--aglass-text-strong) !important;
+  border: 1px solid var(--aglass-divider);
+  border-radius: 10px;
+}
+
+html body .cbi-page-actions {
+  background: transparent !important;
+  border-top: 1px solid var(--aglass-divider);
+  padding-top: 1rem;
+}
+
+/* ---------- Glossy Liquid Capsule Progress Bars (Argon 2.4.3 native layout!) ---------- */
+html body .cbi-progressbar {
+  height: 1.25rem !important;
+  border-radius: 999px !important;
+  background: var(--aglass-progress-track) !important;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.12) !important;
+  border: 1px solid var(--aglass-divider);
+}
+
+html body .cbi-progressbar > div {
+  height: 100% !important;
+  border-radius: 999px !important;
+  background: var(--aglass-progress-fill) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.52),
+    var(--aglass-progress-glow) !important;
+}
+
+html body .cbi-progressbar::after {
+  line-height: 1.2rem !important;
+  font-size: 0.74rem !important;
+  font-weight: 600 !important;
+  color: var(--aglass-progress-text) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
+}
+
+/* ---------- iOS Segmented Liquid Glass Tabs ---------- */
+html body .tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  padding: 0.42rem 0.55rem !important;
+  gap: 0.35rem;
+  background: var(--aglass-card-bg) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
+  backdrop-filter: blur(24px) saturate(200%);
+  border: 1px solid var(--aglass-border) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--aglass-card-shadow) !important;
+}
+
+html body .tabs li {
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 13px !important;
+  background: transparent !important;
+}
+
+html body .tabs li a {
+  display: block;
+  padding: 0.5rem 1rem !important;
+  border-radius: 13px !important;
+  font-weight: 500;
+  color: var(--aglass-text-body) !important;
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+html body .tabs li:hover:not([class~="active"]) a {
+  background: var(--aglass-pill-hover-bg) !important;
+  color: var(--aglass-text-strong) !important;
+  box-shadow: var(--aglass-pill-hover-shadow) !important;
+  transform: translateY(-1px) scale(1.02);
+}
+
+html body .tabs li[class~="active"] {
+  border: 0 !important;
+  background: var(--aglass-pill-active-bg) !important;
+  box-shadow: var(--aglass-pill-active-shadow) !important;
+}
+
+html body .tabs li[class~="active"] a {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+html body .cbi-tabmenu {
+  padding: 0.65rem 1.2rem 0.55rem !important;
+  border-bottom: 1px solid var(--aglass-divider);
+}
+
+html body .cbi-tabmenu li {
+  padding: 0 !important;
+  margin-right: 0.35rem !important;
+  border: 1px solid transparent !important;
+  border-radius: 12px !important;
+  background: transparent !important;
+}
+
+html body .cbi-tabmenu li a {
+  display: block;
+  padding: 0.45rem 0.95rem !important;
+  border-radius: 12px !important;
+  color: var(--aglass-text-body) !important;
+  font-weight: 500;
+}
+
+html body .cbi-tabmenu li[class~="cbi-tab"] {
+  background: var(--aglass-sub-active-bg) !important;
+  border-color: var(--aglass-border) !important;
+  box-shadow: var(--aglass-sub-active-shadow) !important;
+}
+
+html body .cbi-tabmenu li[class~="cbi-tab"] a {
+  color: var(--aglass-sub-active-text) !important;
+  font-weight: 600 !important;
+}
+
+/* ---------- Inputs, Dropdowns, Buttons & Modals ---------- */
+html body input[type="text"],
+html body input[type="password"],
+html body input[type="number"],
+html body input[type="search"],
+html body textarea,
+html body select,
+html body .cbi-dropdown:not(.btn):not(.cbi-button) {
+  background: var(--aglass-input-bg) !important;
+  color: var(--aglass-text-strong) !important;
+  border: 1px solid var(--aglass-divider) !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06) !important;
+  transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+html body input[type="text"]:focus,
+html body input[type="password"]:focus,
+html body input[type="number"]:focus,
+html body input[type="search"]:focus,
+html body textarea:focus,
+html body select:focus {
+  background: var(--aglass-input-focus-bg) !important;
+  border-color: var(--aglass-accent) !important;
+  box-shadow: 0 0 0 3px rgba(94, 134, 255, 0.18) !important;
+}
+
+html body .cbi-dropdown[open] > ul.dropdown {
+  background: var(--aglass-panel-bg) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(220%) !important;
+  backdrop-filter: blur(32px) saturate(220%) !important;
+  border: 1px solid var(--aglass-border) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--aglass-dropdown-shadow) !important;
+  padding: 0.3rem !important;
+}
+
+html body .cbi-dropdown[open] > ul.dropdown > li {
+  border-radius: 10px !important;
+  color: var(--aglass-text-strong) !important;
+}
+
+html body .btn,
+html body .cbi-button {
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 4px 12px rgba(20, 36, 76, 0.10) !important;
+  transition: transform 0.15s ease, box-shadow 0.18s ease, filter 0.18s ease !important;
+}
+
+html body .btn:hover,
+html body .cbi-button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+html body .btn:active,
+html body .cbi-button:active {
+  transform: translateY(0) scale(0.975);
+}
+
+html body #modal_overlay {
+  background: rgba(10, 14, 24, 0.44) !important;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+html body .modal {
+  background: var(--aglass-panel-bg) !important;
+  -webkit-backdrop-filter: blur(38px) saturate(220%) !important;
+  backdrop-filter: blur(38px) saturate(220%) !important;
+  border: 1px solid var(--aglass-border) !important;
+  border-radius: 26px !important;
+  box-shadow:
+    var(--aglass-specular-inset),
+    0 28px 72px rgba(0, 0, 0, 0.36) !important;
+  color: var(--aglass-text-body) !important;
+}
+
+html body .alert-message {
+  background: var(--aglass-panel-bg) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(200%);
+  backdrop-filter: blur(26px) saturate(200%);
+  border: 1px solid var(--aglass-border) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--aglass-card-shadow) !important;
+}
+
+html body footer,
+html body footer a {
+  color: var(--aglass-text-muted) !important;
+  opacity: 0.78;
+}
+
+html body footer a:hover {
+  opacity: 1;
+  color: var(--aglass-accent) !important;
+}
+
+/* ---------- Mobile Drawer Adaptation (<=768px) ---------- */
+@media screen and (max-width: 768px) {
+  html body .main-left {
+    position: fixed !important;
+    margin: 0 !important;
+    height: 100% !important;
+    width: 0;
+    border-radius: 0 26px 26px 0 !important;
+    border-left: 0 !important;
+    border-right-width: 0 !important;
+  }
+  html body .main-left.active {
+    width: 14.5rem !important;
+    border-right-width: 1px !important;
+  }
+  html body header .fill {
+    padding: 0.65rem 0 0.45rem !important;
+  }
+}
