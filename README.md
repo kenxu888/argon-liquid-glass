@@ -46,16 +46,20 @@
 
 > 前提：路由器已安装并启用 **ucode 版 `luci-theme-argon`**（OpenWrt `23.05+` / ImmortalWrt / iStoreOS `24.10+`）。
 
-### 方式一：本地下载 / Clone 后安装（推荐）
+### 方式一：下载离线包安装（推荐，无需路由器连外网）
 
-将本仓库上传或 `git clone` 到路由器任意目录（如 `/tmp/argon-liquid-glass`），SSH 登录后执行：
+前往本仓库右侧 **[Releases 页面](https://github.com/kenxu888/argon-liquid-glass/releases/latest)** 下载 `argon-liquid-glass-v1.0.0.tar.gz`（OpenWrt 原生 `tar` 即可解压，也提供 `.zip` 版），通过 WinSCP / 网页文件传输上传到路由器 `/tmp` 目录，SSH 执行：
 
 ```sh
-cd /tmp/argon-liquid-glass
+cd /tmp
+tar -xzf argon-liquid-glass-v1.0.0.tar.gz
+cd argon-liquid-glass-v1.0.0
 sh install.sh
 ```
 
-### 方式二：一行命令远程安装
+> 卸载同样离线可用：进入解压目录执行 `sh uninstall.sh` 即可无损还原。
+
+### 方式二：一行命令远程安装（路由器可联网）
 
 ```sh
 wget -qO- https://raw.githubusercontent.com/kenxu888/argon-liquid-glass/main/install.sh | sh
@@ -65,6 +69,14 @@ wget -qO- https://raw.githubusercontent.com/kenxu888/argon-liquid-glass/main/ins
 
 ```sh
 MIRROR="https://gh-proxy.com/" wget -qO- https://gh-proxy.com/https://raw.githubusercontent.com/kenxu888/argon-liquid-glass/main/install.sh | sh
+```
+
+### 方式三：本地 Clone 安装
+
+```sh
+git clone https://github.com/kenxu888/argon-liquid-glass.git /tmp/argon-liquid-glass
+cd /tmp/argon-liquid-glass
+sh install.sh
 ```
 
 ### 可选参数
