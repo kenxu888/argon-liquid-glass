@@ -5,6 +5,7 @@
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Argon](https://img.shields.io/badge/luci--theme--argon-2.x%20%7C%203.x-6366f1.svg)](#兼容性)
 [![Platform](https://img.shields.io/badge/OpenWrt-23.05%20%7C%2024.10%20%7C%2025.12%2B-00b5e2.svg)](#兼容性)
+[![LINUX DO](https://img.shields.io/badge/Community-LINUX%20DO-0f172a.svg)](https://linux.do)
 
 ---
 
@@ -136,6 +137,12 @@ sh uninstall.sh
 ├── NOTICE                                 # 上游致谢与商标声明
 └── README.md
 ```
+
+---
+
+## 社区与友情链接
+
+- [LINUX DO](https://linux.do) — 真诚、友善、团结、专业，共建你我引以为荣之社区（欢迎来 L 站交流反馈与分享自定义壁纸）
 
 ---
 
